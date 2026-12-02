@@ -6,7 +6,7 @@
 - MSSV: 2A202603847
 - Lớp: L3B (Track 2)
 - Repo bài nộp: https://github.com/S0ra1n0/K5-L3L4-Track2-DAY18-NguyenLeDangKhoa-2A202603847-Data-Pipelines
-- Commit được nộp: `<điền hash commit cuối cùng sau khi commit báo cáo + log — xem: git log --oneline -1>`
+- Commit được nộp: `114ba15`
 - Python, hệ điều hành và phiên bản dependency thực tế: Python 3.12.10, Windows 11, pytest 8.4.2 (cài từ `lab/config/requirements.txt` trong `.venv`)
 
 ## 2. Tóm tắt cách làm
