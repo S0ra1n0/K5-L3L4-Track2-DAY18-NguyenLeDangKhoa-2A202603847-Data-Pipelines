@@ -1,0 +1,31 @@
+{
+  "name": "logix-postgres-cdc-outbox",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "logix",
+    "database.password": "logix_dev_password",
+    "database.dbname": "logix_ops",
+    "topic.prefix": "logix",
+    "plugin.name": "pgoutput",
+    "slot.name": "logix_cod_slot",
+    "publication.name": "logix_pub",
+    "table.include.list": "public.cod_shipments,public.outbox_events,public.debezium_heartbeat",
+    "tombstones.on.delete": "true",
+    "heartbeat.interval.ms": "30000",
+    "heartbeat.action.query": "INSERT INTO public.debezium_heartbeat (id, updated_at) VALUES (1, NOW()) ON CONFLICT (id) DO UPDATE SET updated_at = EXCLUDED.updated_at;",
+    "signal.data.collection": "public.debezium_signal",
+    "incremental.snapshot.chunk.size": "1024",
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+    "transforms.outbox.table.field.event.id": "id",
+    "transforms.outbox.table.field.event.key": "aggregateid",
+    "transforms.outbox.route.by.field": "aggregatetype",
+    "transforms.outbox.route.topic.replacement": "logix.outbox.event.${routedByValue}",
+    "transforms.outbox.predicate": "isOutboxTable",
+    "predicates": "isOutboxTable",
+    "predicates.isOutboxTable.type": "org.apache.kafka.connect.transforms.predicates.TopicNameMatches",
+    "predicates.isOutboxTable.pattern": "logix\\.public\\.outbox_events"
+  }
+}

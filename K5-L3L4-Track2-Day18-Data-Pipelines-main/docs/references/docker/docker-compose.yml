@@ -1,0 +1,57 @@
+# Production-Parity Reference Stack for Day 18 (Stretch Task S1)
+# Baseline 2026: PostgreSQL 18 + Apache Kafka 4.x (KRaft-only, NO ZooKeeper) + Debezium 3.7.0.Final
+# NOTE: Core LAB 18 tasks run 100% locally via Python + SQLite without starting Docker.
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: logix-postgres
+    environment:
+      POSTGRES_USER: logix
+      POSTGRES_PASSWORD: logix_dev_password
+      POSTGRES_DB: logix_ops
+    command:
+      - "postgres"
+      - "-c"
+      - "wal_level=logical"
+      - "-c"
+      - "max_wal_senders=10"
+      - "-c"
+      - "max_replication_slots=10"
+      - "-c"
+      - "max_slot_wal_keep_size=2GB"
+    ports:
+      - "5432:5432"
+
+  kafka:
+    image: apache/kafka:4.3.0
+    container_name: logix-kafka-kraft
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_COORDINATOR_REBALANCE_PROTOCOLS: classic,consumer
+    ports:
+      - "9092:9092"
+
+  debezium-connect:
+    image: quay.io/debezium/connect:3.7.0.Final
+    container_name: logix-debezium-connect
+    depends_on:
+      - kafka
+      - postgres
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: 1
+      CONFIG_STORAGE_TOPIC: connect_configs
+      OFFSET_STORAGE_TOPIC: connect_offsets
+      STATUS_STORAGE_TOPIC: connect_statuses
+    ports:
+      - "8083:8083"

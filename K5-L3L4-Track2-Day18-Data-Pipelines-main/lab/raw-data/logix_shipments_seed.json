@@ -1,0 +1,72 @@
+[
+  {
+    "shipment_id": "LX-1001",
+    "depot_id": "HN-CG",
+    "cod_amount_vnd": 450000,
+    "status": "CREATED",
+    "updated_at_ms": 1764655200000
+  },
+  {
+    "shipment_id": "LX-1002",
+    "depot_id": "HN-DD",
+    "cod_amount_vnd": 1250000,
+    "status": "IN_TRANSIT",
+    "updated_at_ms": 1764655500000
+  },
+  {
+    "shipment_id": "LX-1003",
+    "depot_id": "HN-HM",
+    "cod_amount_vnd": 0,
+    "status": "COD_COLLECTED",
+    "updated_at_ms": 1764655800000
+  },
+  {
+    "shipment_id": "LX-1004",
+    "depot_id": "HN-TX",
+    "cod_amount_vnd": 780000,
+    "status": "CREATED",
+    "updated_at_ms": 1764656100000
+  },
+  {
+    "shipment_id": "LX-1005",
+    "depot_id": "HN-LB",
+    "cod_amount_vnd": 320000,
+    "status": "IN_TRANSIT",
+    "updated_at_ms": 1764656400000
+  },
+  {
+    "shipment_id": "LX-1006",
+    "depot_id": "HN-HK",
+    "cod_amount_vnd": 2100000,
+    "status": "CREATED",
+    "updated_at_ms": 1764656700000
+  },
+  {
+    "shipment_id": "LX-1007",
+    "depot_id": "HN-BD",
+    "cod_amount_vnd": 540000,
+    "status": "IN_TRANSIT",
+    "updated_at_ms": 1764657000000
+  },
+  {
+    "shipment_id": "LX-1008",
+    "depot_id": "HN-HD",
+    "cod_amount_vnd": 990000,
+    "status": "CREATED",
+    "updated_at_ms": 1764657300000
+  },
+  {
+    "shipment_id": "LX-HOP-001",
+    "depot_id": "HN-HBT",
+    "cod_amount_vnd": 650000,
+    "status": "CREATED",
+    "updated_at_ms": 1764657600000
+  },
+  {
+    "shipment_id": "LX-DEL-001",
+    "depot_id": "HN-CG",
+    "cod_amount_vnd": 1500000,
+    "status": "CREATED",
+    "updated_at_ms": 1764657900000
+  }
+]

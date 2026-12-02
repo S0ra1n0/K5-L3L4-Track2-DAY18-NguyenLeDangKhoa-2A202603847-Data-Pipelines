@@ -1,0 +1,47 @@
+{
+  "subject": "logix.public.cod_shipments-value",
+  "v1_baseline": {
+    "version": 1,
+    "name": "CodShipmentValue",
+    "fields": [
+      {"name": "shipment_id", "type": "string", "required": true},
+      {"name": "depot_id", "type": "string", "required": true},
+      {"name": "cod_amount_vnd", "type": "int", "required": true},
+      {"name": "status", "type": "string", "required": true}
+    ]
+  },
+  "v2_additive_with_default": {
+    "version": 2,
+    "name": "CodShipmentValue",
+    "fields": [
+      {"name": "shipment_id", "type": "string", "required": true},
+      {"name": "depot_id", "type": "string", "required": true},
+      {"name": "cod_amount_vnd", "type": "int", "required": true},
+      {"name": "status", "type": "string", "required": true},
+      {"name": "cod_fee_vnd", "type": "int", "required": false, "default": 0}
+    ]
+  },
+  "v3_breaking_required_no_default": {
+    "version": 3,
+    "name": "CodShipmentValue",
+    "fields": [
+      {"name": "shipment_id", "type": "string", "required": true},
+      {"name": "depot_id", "type": "string", "required": true},
+      {"name": "cod_amount_vnd", "type": "int", "required": true},
+      {"name": "status", "type": "string", "required": true},
+      {"name": "cod_fee_vnd", "type": "int", "required": false, "default": 0},
+      {"name": "customs_clearance_code", "type": "string", "required": true}
+    ]
+  },
+  "v4_breaking_type_change": {
+    "version": 4,
+    "name": "CodShipmentValue",
+    "fields": [
+      {"name": "shipment_id", "type": "string", "required": true},
+      {"name": "depot_id", "type": "string", "required": true},
+      {"name": "cod_amount_vnd", "type": "string", "required": true},
+      {"name": "status", "type": "string", "required": true},
+      {"name": "cod_fee_vnd", "type": "int", "required": false, "default": 0}
+    ]
+  }
+}
