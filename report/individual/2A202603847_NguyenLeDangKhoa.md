@@ -4,12 +4,12 @@
 
 ## 1. Thông tin
 
-- Họ và tên:
-- MSSV:
-- Lớp:
-- Repo bài nộp:
-- Commit được nộp:
-- Python, hệ điều hành và phiên bản dependency thực tế:
+- Họ và tên: Nguyễn Lê Đăng Khoa
+- MSSV: 2A202603847
+- Lớp: L3B (Track 2)
+- Repo bài nộp: https://github.com/S0ra1n0/K5-L3L4-Track2-DAY18-NguyenLeDangKhoa-2A202603847-Data-Pipelines
+- Commit được nộp: 
+- Python, hệ điều hành và phiên bản dependency thực tế: Python 3.12.10, Windows 11, pytest 8.4.2
 
 ## 2. Tóm tắt cách làm
 
